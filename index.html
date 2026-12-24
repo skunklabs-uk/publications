@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications — SkunkLabs</title>
   <meta name="description" content="Engineering field notes from SkunkLabs. Read the experiments behind the software, hardware and AI in our lab.">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#28292b">
   <link rel="canonical" href="https://skunklabs-uk.github.io/publications/">
   <link rel="icon" href="assets/skunklabs.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="SkunkLabs Publications" href="feed.xml">
@@ -13,11 +13,20 @@
   <meta property="og:description" content="Field notes on software, hardware and AI.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://skunklabs-uk.github.io/publications/">
-  <meta property="og:image" content="https://skunklabs-uk.github.io/publications/assets/blackbird.webp?v=2">
+  <meta property="og:image" content="https://skunklabs-uk.github.io/publications/assets/blackbird.webp?v=11">
   <link rel="preload" href="assets/fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/archive.css?v=3">
+  <link rel="stylesheet" href="assets/archive.css?v=12">
 </head>
 <body id="top">
+  <div class="sheet">
+    <div class="instruments" aria-hidden="true">
+      <img class="plan" src="assets/blueprint.webp" alt="">
+      <img class="compass" src="assets/compass.webp" alt="">
+      <img class="pencil" src="assets/pencil.webp" alt="">
+      <img class="calculator" src="assets/calculator.webp" alt="">
+      <img class="radio" src="assets/icom.webp?v=2" alt="">
+      <img class="ruler" src="assets/ruler.webp" alt="">
+    </div>
   <header class="masthead wrap">
     <a class="brand" href="./" aria-label="SkunkLabs Publications home">
       <img src="assets/skunklabs.svg" alt="" width="50" height="50">
@@ -34,14 +43,15 @@
         <h1>Publications<span aria-hidden="true">.</span></h1>
         <p>Field notes on software, hardware and AI.</p>
       </div>
-      <div class="sky" aria-hidden="true">
-        <i></i><i></i><i></i>
-        <div class="jet"><img src="assets/blackbird.webp?v=2" alt="" width="1620" height="661" fetchpriority="high"></div>
+      <div class="study" aria-hidden="true">
+        <img src="assets/blackbird.webp?v=11" alt="" width="1600" height="1285" fetchpriority="high">
       </div>
     </div>
     <section aria-label="Articles" class="entries">
+      <div class="index-label">Latest articles</div>
+      <ul role="list" aria-label="Latest articles" tabindex="0">
       <!-- entries:start -->
-      <article>
+        <li id="latest">
         <a class="artwork" href="ms-a2-fan-control/" aria-label="How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot" tabindex="-1">
           <img alt="" src="ms-a2-fan-control/preview.webp" fetchpriority="high">
         </a>
@@ -52,13 +62,16 @@
           <h2><a href="ms-a2-fan-control/">How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</a></h2>
           <a class="read" href="ms-a2-fan-control/" aria-label="Read article: How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot">Read article <span class="arrow" aria-hidden="true"></span></a>
         </div>
-      </article>
+        </li>
       <!-- entries:end -->
+      </ul>
     </section>
   </main>
   <footer class="wrap">
     <span>© 2026 SkunkLabs</span>
     <a href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+    <a href="#latest">Back to top <span class="arrow" aria-hidden="true"></span></a>
   </footer>
+  </div>
 </body>
 </html>

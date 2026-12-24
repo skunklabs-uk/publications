@@ -48,7 +48,8 @@ def entry(slug, date, platform, url, title, preview, first):
         label = f'<span class="{css}">{label}</span>'
     loading = 'fetchpriority="high"' if first else 'loading="lazy"'
     when = f"{date.day:02} {MONTHS[date.month-1]} {date.year}"
-    return f'''      <article>
+    anchor = ' id="latest"' if first else ''
+    return f'''        <li{anchor}>
         <a class="artwork" href="{slug}/" aria-label="{escape(title)}" tabindex="-1">
           <img alt="" src="{slug}/{escape(preview)}" {loading}>
         </a>
@@ -59,7 +60,7 @@ def entry(slug, date, platform, url, title, preview, first):
           <h2><a href="{slug}/">{escape(title)}</a></h2>
           <a class="read" href="{slug}/" aria-label="Read article: {escape(title)}">Read article <span class="arrow" aria-hidden="true"></span></a>
         </div>
-      </article>'''
+        </li>'''
 
 
 def render():
