@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</title><link rel="canonical" href="https://skunklabs-uk.github.io/publications/ms-a2-fan-control/"><meta property="og:title" content="How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot"><meta property="og:type" content="article"><meta property="og:image" content="https://skunklabs-uk.github.io/publications/ms-a2-fan-control/2026-12-24-medium-en-ms-a2-fan-control.png"><style>body{font-family:system-ui,sans-serif;color:#202124;line-height:1.75;margin:0 auto;padding:32px 24px;max-width:780px}h1{font-size:clamp(2rem,4vw,2.8rem);line-height:1.16}h2{line-height:1.3;margin-top:2.4em}img{max-width:100%;height:auto;display:block}pre{background:#f3f4f6;padding:1rem;overflow:auto}code{font-family:ui-monospace,monospace}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid #d5d8de;padding:.5rem;text-align:left}a{color:#1454a0}</style></head><body><main><article>
+<h1 id="how-we-used-ai-to-control-the-minisforum-ms-a2-system-fan-without-disabling-secure-boot">How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</h1>
+<p><em>We built a signed Linux kernel module, monitored both fans and adjusted the speed of one. The most useful temperature reading never made it into Grafana.</em></p>
+<p><img src="2026-12-24-medium-en-ms-a2-fan-control.png" alt="Cover for the Minisforum MS-A2 fan control article" /></p>
+<p>Our experiment ended at 6:48 in the morning when a local check on our Proxmox server reported a CPU temperature of 96.125°C.</p>
+<p>We had set the test to stop at 95°C. When we looked at the graph for the entire run, the highest CPU temperature we could find was 91.63°C.</p>
+<p>Both readings were right.</p>
+<p>A few days earlier, we’d been trying to answer a much simpler question.</p>
+<p>How fast is the system fan spinning?</p>
+<h2 id="the-fan-we-wanted-to-control">The fan we wanted to control</h2>
+<p>Our Minisforum MS-A2 runs Proxmox VE on an AMD Ryzen 9 7945HX. Inside the same compact enclosure are two memory modules, a Samsung 990 PRO and a Lexar NM790. Both drives serve workloads that can keep storage busy while most of the processor sits idle.</p>
+<p>The machine has two fans. We wanted to see how fast each one was turning and whether increasing the speed of the system fan would help cool the drives and memory. We wanted the CPU fan to continue following its existing curve.</p>
+<p>Linux already gave us plenty of temperature readings. On this machine, the standard hardware monitoring interface exposed neither fan’s speed. We could see a drive getting hot and had no way to tell how the cooling system was responding.</p>
+<p>The independent <a href="https://github.com/proxforge/ms-a2-fancontrol">ms-a2-fancontrol project</a> had documented how to communicate with the machine’s embedded controller, read the tachometers and adjust the fan curves. Its author had already built a service capable of responding to drive temperatures.</p>
+<p>Why write more software when someone had solved the problem?</p>
+<p>The <a href="https://github.com/proxforge/ms-a2-fancontrol/tree/81496bd52f2fd0442460af14e2635b39d3c4df86">version we examined</a> used <code>/dev/port</code> to access hardware from user space. Kernel lockdown blocked that route on our host. The installation instructions called for disabling Secure Boot.</p>
+<p>We wanted to keep Secure Boot enabled. The alternative we chose meant putting our own code inside the kernel of a working server, where a programming error could take down the host.</p>
+<p>The only version of that trade I was comfortable with involved giving the code a very small job. We could still leave the decisions about when to run a test and how to interpret the results in user space, where changing them would be much easier.</p>
+<h2 id="the-first-module-did-nothing">The first module did nothing</h2>
+<p>We used an AI coding agent to work through the reference implementation, translate the hardware access logic into C and prepare the Ansible automation to build, sign and load the module.</p>
+<p>We gave the first build no hardware access at all. It had to load and unload cleanly under the security configuration we intended to keep.</p>
+<p>With our local Machine Owner Key enrolled, we built a test module and signed it with the corresponding private key. The kernel accepted it. We removed it and verified that Secure Boot remained enabled and lockdown was still in integrity mode.</p>
+<p>Before touching the controller, we’d proved we could load a <a href="https://docs.kernel.org/admin-guide/module-signing.html">signed module</a> on this host.</p>
+<h2 id="a-plausible-set-of-numbers-and-one-very-inconvenient-zero">A plausible set of numbers and one very inconvenient zero</h2>
+<p>The probe recognised the expected embedded controller profile. It read seven levels for the CPU fan and three for the system fan. All ten matched the values we expected from the reference project.</p>
+<p>Then it tried to identify the chip used to access the tachometers.</p>
+<p>We expected <code>0x5571</code>. We got <code>0x0000</code>.</p>
+<p>The probe returned an error and released the resources it had reserved. We had enough information to identify a setting we might change, but no reliable way to see what the fan would do. We left the curve alone.</p>
+<p>Comparing the C code with the original implementation revealed a missing step. Before accessing the data port, the reference code selected an internal Super I/O register. Our translation had omitted that selection, including on the final read.</p>
+<p>Once we corrected the sequence, the identifier came back as <code>0x5571</code>. The CPU fan counter read 738 and the system fan counter read 846. Those values translated to 2,922 and 2,549 RPM respectively.</p>
+<p>This is the example I would reach for if someone asked me how to review hardware code written with AI. Put the two implementations side by side and trace the operations the device actually receives. A missing operation can be hard to spot when every individual line in front of you looks reasonable.</p>
+<h2 id="getting-a-trustworthy-number-into-grafana">Getting a trustworthy number into Grafana</h2>
+<p>Even a successful read could produce a bad sample. The tachometer counter occupies two bytes, and we had to read them separately.</p>
+<p>Imagine a counter changing from <code>0x01FF</code> to <code>0x0200</code> between reads. Combining the old high byte with the new low byte gives you <code>0x0100</code>. The counter moved by one. Your assembled value is off by 256.</p>
+<p>Here’s the relevant excerpt from our driver, with the surrounding locking and cleanup omitted.</p>
+<pre class="c"><code>hi = i2ec_read(lo_addr + 1);
+lo = i2ec_read(lo_addr);
+
+ret = -ENODATA;
+if (hi != i2ec_read(lo_addr + 1))
+    goto out;
+
+count = ((u16)hi &lt;&lt; 8) | lo;
+if (!count || count == 0xffff)
+    goto out;
+
+*val = DIV_ROUND_CLOSEST(2156220U, count);</code></pre>
+<p>The second high byte read catches that rollover. We discard the sample if the two high bytes disagree. The conversion constant comes from the hardware-specific reference implementation.</p>
+<p>We exposed both speeds through the <a href="https://docs.kernel.org/hwmon/sysfs-interface.html">Linux hardware monitoring interface</a>. Our existing collector picked them up, Prometheus stored them and Grafana displayed them alongside the temperatures. We added no new monitoring service.</p>
+<p>Before collecting a longer baseline, we made one brief adjustment. Moving the first system fan level from 26 to 27 took the fan from 2,552 to 2,702 RPM. We restored the register to 26 and read it back.</p>
+<p>We hadn’t taken a second RPM reading after restoring the register. We knew what the controller had stored and how the fan had responded on the way up. For the longer trial, we wanted a measurement on the way down as well.</p>
+<h2 id="four-revolutions-per-minute">Four revolutions per minute</h2>
+<p>With the original curve in place, we collected 62 paired fan readings at 30-second intervals across 30 minutes and 30 seconds.</p>
+<p>At one point, writes to the Samsung reached 15.47 MiB/s. At the next sample, the drive reported a composite temperature of 67.85°C and a secondary sensor reading of 84.85°C.</p>
+<p>The system fan went from 2,655 to 2,659 RPM.</p>
+<p>We still couldn’t identify which sensor governed the fan. We decided to test whether a sustained increase in system fan speed would cool the drives and memory.</p>
+<p>Holding a higher setting long enough to measure temperatures required a better recovery plan.</p>
+<h2 id="who-puts-the-fan-back-if-ssh-drops">Who puts the fan back if SSH drops?</h2>
+<p>The normal build of our module exposed read-only telemetry. A separate experimental build could raise the first system fan level from 26 towards 36, one step at a time. It offered no general interface for writing arbitrary controller addresses.</p>
+<p>Before changing anything, we saved the full curve, including its temperature thresholds. The trial module armed a 20-second timer in the kernel before applying a change. The controlling process had to renew it. If renewals stopped, the kernel would attempt to restore the original setting.</p>
+<p>We tested the timer by arming it without changing the fan level and disconnecting SSH. After expiry, the curve matched the saved copy. We still had to verify that the module could bring the fan back down from a higher speed.</p>
+<h2 id="what-changed-at-3500-rpm">What changed at 3,500 RPM?</h2>
+<p>We raised the first level from 26 to 36. The three system fan levels now read 36, 36, 36. We left the CPU curve and temperature thresholds alone.</p>
+<p>These are averages from the original baseline and the elevated run. The two windows were recorded on different days.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Measurement</th>
+<th style="text-align: right;">Original curve</th>
+<th style="text-align: right;">Elevated run</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System fan</td>
+<td style="text-align: right;">2,660 RPM</td>
+<td style="text-align: right;">3,523 RPM</td>
+</tr>
+<tr class="even">
+<td>Samsung 990 PRO composite</td>
+<td style="text-align: right;">62.51°C</td>
+<td style="text-align: right;">57.43°C</td>
+</tr>
+<tr class="odd">
+<td>Samsung secondary sensor</td>
+<td style="text-align: right;">76.08°C</td>
+<td style="text-align: right;">70.95°C</td>
+</tr>
+<tr class="even">
+<td>Lexar NM790 composite</td>
+<td style="text-align: right;">52.85°C</td>
+<td style="text-align: right;">49.75°C</td>
+</tr>
+<tr class="odd">
+<td>Memory module 1</td>
+<td style="text-align: right;">57.81°C</td>
+<td style="text-align: right;">55.65°C</td>
+</tr>
+<tr class="even">
+<td>Memory module 2</td>
+<td style="text-align: right;">58.50°C</td>
+<td style="text-align: right;">56.65°C</td>
+</tr>
+<tr class="odd">
+<td>CPU control temperature (Tctl)</td>
+<td style="text-align: right;">87.29°C</td>
+<td style="text-align: right;">86.06°C</td>
+</tr>
+</tbody>
+</table>
+<p>The Samsung’s average composite temperature was 5.08°C lower. Both memory modules and the Lexar were cooler too.</p>
+<p>I would hesitate to promise anyone a five-degree improvement. Samsung writes averaged 3.26 MiB/s during the baseline and 2.13 MiB/s during the trial. We didn’t measure room temperature. And the elevated run lasted just 15 minutes and 56 seconds, giving us 31 paired samples.</p>
+<h2 id="the-reading-the-graph-missed">The reading the graph missed</h2>
+<p>Our local script checked the CPU control temperature and stopped the trial at or above 95°C. The loop slept for five seconds between checks. Prometheus sampled every 30 seconds.</p>
+<p>At 6:48, the local check saw 96.125°C between two scrapes. The trial stopped, the original curve was restored and the fan slowed from 3,517 to 2,528 RPM in seven seconds. We compared the entire curve and the adjacent bytes with the saved snapshot. They matched.</p>
+<p>That verified restoration during a thermal stop. We never disconnected SSH with the fan running at the elevated setting.</p>
+<p>The highest value in Prometheus remained 91.63°C. Anyone reviewing the dashboard alone would have had good reason to ask why the test ended early.</p>
+<p>Next time, I’d save the local reading, its timestamp and the reason for stopping alongside the temperature series. Otherwise, a perfectly accurate graph leaves out the one observation that explains the script’s behaviour.</p>
+<h2 id="what-we-kept">What we kept</h2>
+<p>We left the original fan curve in place and returned to the signed, read-only module. Secure Boot remained enabled. The telemetry was available for the rest of that boot, with no automatic loading configured for the next one.</p>
+<p>I’d also like to repeat the test with comparable disk traffic, a room temperature sensor and equal observation windows. We only held one elevated setting long enough to collect useful data. A quieter intermediate setting might deliver much of the benefit.</p>
+<p>I’d use an AI coding agent for this kind of work again. I’d also keep the first acceptance test exactly as small as it was. Load a harmless module. Remove it. Then give the next build one question about the hardware that has a known answer.</p>
+<p>For this machine, that answer was <code>0x5571</code>.</p>
+<p><em>Hardware tested — Minisforum MS-A2, Ryzen 9 7945HX, BIOS 1.02, embedded controller firmware 0.9. Direct controller access carries risks. We did not test other firmware revisions.</em></p>
+
+</article></main></body></html>
