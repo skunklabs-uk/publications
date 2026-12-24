@@ -80,11 +80,11 @@ h1 span { color: var(--accent) }
 .jet { position: absolute; right: .8%; width: 95%; top: 3.2cqw; transform: rotate(-6deg); mix-blend-mode: multiply }
 .jet::before, .jet::after {
   content: ''; position: absolute;
-  right: 99.93%; width: 50%; height: 2.45%;
-  background: var(--accent); transform-origin: right center; transform: skewY(-20deg);
+  right: 99.93%; width: 50%; height: 2.19%;
+  background: var(--accent); transform-origin: right center; transform: skewY(-21deg);
 }
-.jet::before { top: 74.6% }
-.jet::after { top: 93.5% }
+.jet::before { top: 74.65% }
+.jet::after { top: 93.38% }
 .entries { border-top: 1px solid var(--ink) }
 article {
   border-bottom: 1px solid var(--line);
