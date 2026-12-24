@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SkunkLabs Publications</title>
+    <link>https://skunklabs-uk.github.io/publications/</link>
+    <description>Field notes on software, hardware and AI.</description>
+    <atom:link href="https://skunklabs-uk.github.io/publications/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</title>
+      <link>https://skunklabs-uk.github.io/publications/ms-a2-fan-control/</link>
+      <guid>https://skunklabs-uk.github.io/publications/ms-a2-fan-control/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Medium</category>
+    </item>
+  </channel>
+</rss>
