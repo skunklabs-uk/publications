@@ -4,9 +4,11 @@
 
 GitHub Pages serves the root of `main`. This repository is public. Only add material approved for public release.
 
+The repository owner authorized a standing [RFC-0001 §8 exception](https://github.com/skunklabs-uk/agent-os/blob/main/rfcs/POLICY-github-actions-costs.md) on 2026-12-24 for the native `pages-build-deployment` workflow on `ubuntu-latest` only. GitHub manages the runner for automatic publication from `main`. The exception applies only while `skunklabs-uk/publications` is public and standard runner minutes are free. It does not authorize automatic retries or other workflows.
+
 ## Update the archive
 
-Each article lives at `<slug>/index.html`. Use one H1 and a local cover image in the same folder. The first image is the cover. An optional `preview.webp` is used on the home page instead of the full size image.
+Each article lives at `<slug>/index.html`. Edit the content inside `<article>`; the build regenerates the surrounding page body using the archive header, drafting desk and footer. Use one H1 and a local cover image in the same folder. The first image inside the article is the cover. An optional `preview.webp` is used on the home page instead of the full size image.
 
 In `publications.json`, add the article slug, publication date (YYYY-MM-DD), platform name and optional HTTPS link. Use the date on that platform. Before an external publication, use the Pages date and "SkunkLabs" without a URL. After publication, update that record with the confirmed details.
 

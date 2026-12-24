@@ -6,12 +6,38 @@
   <title>How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</title>
   <link rel="canonical" href="https://skunklabs-uk.github.io/publications/ms-a2-fan-control/">
   <link rel="icon" href="../assets/skunklabs.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/article.css">
+  <link rel="stylesheet" href="../assets/archive.css?v=12">
+  <link rel="stylesheet" href="../assets/article.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot">
   <meta property="og:image" content="https://skunklabs-uk.github.io/publications/ms-a2-fan-control/2026-12-24-medium-en-ms-a2-fan-control.png">
 </head>
-<body><main><article><h1 id="how-we-used-ai-to-control-the-minisforum-ms-a2-system-fan-without-disabling-secure-boot">How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</h1><p><em>We built a signed Linux kernel module, monitored both fans and adjusted the speed of one. The most useful temperature reading never made it into Grafana.</em></p>
+<body>
+  <div class="sheet">
+    <div class="instruments" aria-hidden="true">
+      <img class="plan" src="../assets/blueprint.webp" alt="">
+      <img class="compass" src="../assets/compass.webp" alt="">
+      <img class="pencil" src="../assets/pencil.webp" alt="">
+      <img class="calculator" src="../assets/calculator.webp" alt="">
+      <img class="radio" src="../assets/icom.webp?v=2" alt="">
+      <img class="ruler" src="../assets/ruler.webp" alt="">
+    </div>
+  <header class="masthead wrap">
+    <a class="brand" href="../" aria-label="SkunkLabs Publications home">
+      <img src="../assets/skunklabs.svg" alt="" width="50" height="50">
+      SkunkLabs
+    </a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/skunklabs-uk/publications">GitHub<span class="out" aria-hidden="true"></span></a>
+      <a href="../feed.xml"><span class="rss" aria-hidden="true"></span>RSS<span class="wide">&nbsp;feed</span></a>
+    </nav>
+  </header>
+  <main class="wrap" tabindex="0">
+    <div class="index-label" id="top"><a href="../">Publications</a></div>
+    <div class="meta"><time datetime="2026-12-24">24 Dec 2026</time>
+            <a class="platform medium" href="https://medium.com/@ignazio.ingenito/how-we-used-ai-to-control-the-minisforum-ms-a2-system-fan-without-disabling-secure-boot-cb4105cc1481"><span class="symbol" aria-hidden="true"></span>Medium<span class="out" aria-hidden="true"></span></a>
+          </div>
+    <article><h1 id="how-we-used-ai-to-control-the-minisforum-ms-a2-system-fan-without-disabling-secure-boot">How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</h1><p><em>We built a signed Linux kernel module, monitored both fans and adjusted the speed of one. The most useful temperature reading never made it into Grafana.</em></p>
 <p><img src="2026-12-24-medium-en-ms-a2-fan-control.png" alt="Cover for the Minisforum MS-A2 fan control article" /></p>
 <p>Our experiment ended at 6:48 in the morning when a local check on our Proxmox server reported a CPU temperature of 96.125°C.</p>
 <p>We had set the test to stop at 95°C. When we looked at the graph for the entire run, the highest CPU temperature we could find was 91.63°C.</p>
@@ -124,5 +150,12 @@ if (!count || count == 0xffff)
 <p>I’d use an AI coding agent for this kind of work again. I’d also keep the first acceptance test exactly as small as it was. Load a harmless module. Remove it. Then give the next build one question about the hardware that has a known answer.</p>
 <p>For this machine, that answer was <code>0x5571</code>.</p>
 <p><em>Hardware tested — Minisforum MS-A2, Ryzen 9 7945HX, BIOS 1.02, embedded controller firmware 0.9. Direct controller access carries risks. We did not test other firmware revisions.</em></p>
-</article></main></body>
+</article>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 SkunkLabs</span>
+    <a href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+  </footer>
+  </div>
+</body>
 </html>

@@ -46,8 +46,7 @@ def export(source, record):
                 raise ValueError(f"Missing image or symbolic link: {name}")
             shutil.copyfile(path, staging / name)
         page = staging / "index.html"
-        page.write_text(body, encoding="utf-8")
-        title, cover = article_details(staging)
+        title, cover = article_details(staging, body)
         if shutil.which("magick") and not (staging / "preview.webp").exists():
             subprocess.run(["magick", str(staging / cover), "-strip", "-resize", "1230x>",
                             "-quality", "88", str(staging / "preview.webp")], check=True)
@@ -60,7 +59,8 @@ def export(source, record):
   <title>{escape(title)}</title>
   <link rel="canonical" href="{url}">
   <link rel="icon" href="../assets/skunklabs.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/article.css">
+  <link rel="stylesheet" href="../assets/archive.css?v=12">
+  <link rel="stylesheet" href="../assets/article.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:image" content="{url}{escape(cover)}">

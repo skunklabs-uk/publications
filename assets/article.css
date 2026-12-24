@@ -1,30 +1,69 @@
-@font-face {
-  font-family: Inter;
-  src: url("fonts/inter-400.woff") format("woff");
-  font-display: swap;
+main.wrap { --inset: clamp(24px, 3cqw, 48px); padding-block: var(--inset) 5cqw }
+@media (min-width: 741px) and (min-height: 540px) {
+  main.wrap {
+    display: block;
+    overflow-y: auto;
+    width: 91%;
+    padding-inline: 2%;
+    scroll-padding-top: var(--inset);
+    scrollbar-width: thin;
+    scrollbar-color: #687889 transparent;
+  }
+  main.wrap:focus-visible { outline: 2px solid #af3a10 }
 }
-@font-face {
-  font-family: Inter;
-  src: url("fonts/inter-700.woff") format("woff");
-  font-weight: 700;
-  font-display: swap;
+@media (max-width: 740px), (max-height: 539px) {
+  body, .sheet { height: auto }
+  .sheet::after { height: min(100%, 80cqw); transform-origin: top left }
+  #top { scroll-margin-top: 100vh }
 }
-body {
-  margin: auto;
-  max-width: 760px;
-  padding: clamp(24px, 5vw, 72px) 6%;
-  font: 1.125rem/1.72 Inter, sans-serif;
-  color: #181916;
-  background: #f8f7f2;
+.index-label a:hover { color: #b83a04 }
+.meta { margin-block: 2em 1em; flex-wrap: wrap }
+footer a[href="#top"] { display: flex }
+footer { border-top: 1px solid var(--line) }
+article {
+  display: grid;
+  grid-template-columns: 58% 38%;
+  column-gap: 4%;
+  font-size: clamp(1rem, 1.85cqw, 1.125rem);
+  line-height: 1.72;
   overflow-wrap: anywhere;
 }
-h1, h2, h3 { line-height: 1.14; letter-spacing: -.04em; margin: 2em 0 .55em }
-h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 3.2rem) }
-h2 { font-size: clamp(1.5rem, 4vw, 2rem) }
-p { margin: 0 0 1.4em }
-a { color: #a53a08; text-underline-offset: .15em }
-img { width: auto; height: auto; max-width: 100%; display: block; margin: 2em auto }
-code { font-family: ui-monospace, monospace; font-size: .9em }
-pre { overflow: auto; padding: 1rem; background: #ecebe6 }
+article > * { grid-column: 1 / -1; width: min(100%, 42rem); margin: 0 auto 1.3em; min-width: 0 }
+article h1, article h2, article h3 { line-height: 1.15; letter-spacing: -.04em; text-wrap: pretty }
+article h1, article h1 + p:has(> em:only-child) { grid-column: 1; width: 100%; margin: 0 0 .55em }
+article h1 { font-size: clamp(1.75rem, 4.3cqw, 3.2rem) }
+article h1 + p em { color: var(--muted); font-style: normal }
+article > :nth-child(1 of p:has(> img)) {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  width: 100%;
+  margin: 0;
+  transform: rotate(-1.3deg);
+  border: .45cqw solid #fffef7;
+  box-shadow: 0 1px 2px #151c2359, 2px 5px 12px #24252233;
+}
+article > :nth-child(1 of p:has(> img))::before {
+  content: '';
+  position: absolute;
+  inset: -6% 37% 96%;
+  background: url('grain.webp') #e8d5a5;
+  background-blend-mode: soft-light;
+  opacity: .8;
+  transform: rotate(3deg);
+}
+article > :nth-child(1 of p:has(> img)) + * { margin-top: 2em; padding-top: 2em; border-top: 1px solid var(--line) }
+article h2, article h3 { margin: 1.25em auto .6em }
+article h2 { font-size: clamp(1.5rem, 3.3cqw, 2rem) }
+article a { color: #a53a08; text-decoration: underline; text-underline-offset: .15em }
+article img { margin-inline: auto }
+code { font: .9em var(--mono) }
+pre { overflow: auto; padding: 1rem; background: #ecebe6; border-left: 3px solid var(--accent) }
 table { display: block; overflow: auto; border-collapse: collapse; font-size: .9em }
-td, th { text-align: left; padding: .6em; border-bottom: 1px solid #c3c4bb; min-width: 7em }
+td, th { text-align: left; padding: .6em; border-bottom: 1px solid var(--line); min-width: 7em }
+@media (max-width: 740px) {
+  body { padding-block: 17vw 20vw }
+  article { display: block }
+  article h1 { font-size: clamp(1.65rem, 7.6cqw, 2.4rem) }
+  article > :nth-child(1 of p:has(> img)) { margin-top: 1.8em; border-width: 1cqw }
+  .meta { margin-top: 1.5em }
+}

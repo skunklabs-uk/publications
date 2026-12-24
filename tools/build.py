@@ -26,8 +26,7 @@ def metadata(record):
     return slug, date, platform, url
 
 
-def article_details(folder):
-    html = (folder / "index.html").read_text(encoding="utf-8")
+def article_details(folder, html):
     heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
     image = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', html)
     if not heading or not image:
@@ -39,24 +38,28 @@ def article_details(folder):
     return title, cover
 
 
-def entry(slug, date, platform, url, title, preview, first):
+def byline(date, platform, url):
     css = "platform medium" if platform == "Medium" else "platform"
     label = '<span class="symbol" aria-hidden="true"></span>' + escape(platform)
     if url:
         label = f'<a class="{css}" href="{escape(url)}">{label}<span class="out" aria-hidden="true"></span></a>'
     else:
         label = f'<span class="{css}">{label}</span>'
-    loading = 'fetchpriority="high"' if first else 'loading="lazy"'
     when = f"{date.day:02} {MONTHS[date.month-1]} {date.year}"
+    return f'''<div class="meta"><time datetime="{date}">{when}</time>
+            {label}
+          </div>'''
+
+
+def entry(slug, date, platform, url, title, preview, first):
+    loading = 'fetchpriority="high"' if first else 'loading="lazy"'
     anchor = ' id="latest"' if first else ''
     return f'''        <li{anchor}>
         <a class="artwork" href="{slug}/" aria-label="{escape(title)}" tabindex="-1">
           <img alt="" src="{slug}/{escape(preview)}" {loading}>
         </a>
         <div class="info">
-          <div class="meta"><time datetime="{date}">{when}</time>
-            {label}
-          </div>
+          {byline(date, platform, url)}
           <h2><a href="{slug}/">{escape(title)}</a></h2>
           <a class="read" href="{slug}/" aria-label="Read article: {escape(title)}">Read article <span class="arrow" aria-hidden="true"></span></a>
         </div>
@@ -74,10 +77,33 @@ def render():
     xml.SubElement(channel, "link").text = BASE
     xml.SubElement(channel, "description").text = "Field notes on software, hardware and AI."
     xml.SubElement(channel, "atom:link", href=BASE + "feed.xml", rel="self", type="application/rss+xml")
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    index = re.sub(r"© [0-9]{4} SkunkLabs", f"© {rows[0][1].year} SkunkLabs", index)
+    masthead = index[index.index('<div class="sheet">'):index.index('</header>') + len('</header>')]
+    masthead = masthead.replace('src="assets/', 'src="../assets/').replace(
+        'href="./"', 'href="../"').replace('href="feed.xml"', 'href="../feed.xml"')
+    footer = index[index.index('<footer class="wrap">'):index.index('</footer>') + len('</footer>')]
+    footer = re.sub(r'    <a href="#latest">.*?</a>\n', '', footer)
+    pages = {}
     articles = []
     for slug, date, platform, url in rows:
         folder = ROOT / slug
-        title, cover = article_details(folder)
+        page = (folder / "index.html").read_text(encoding="utf-8")
+        head = page[:page.index("<body")]
+        article = page[page.index("<article>"):page.index("</article>") + len("</article>")]
+        title, cover = article_details(folder, article)
+        pages[f"{slug}/index.html"] = f'''{head}<body>
+  {masthead}
+  <main class="wrap" tabindex="0">
+    <div class="index-label" id="top"><a href="../">Publications</a></div>
+    {byline(date, platform, url)}
+    {article}
+  </main>
+  {footer}
+  </div>
+</body>
+</html>
+'''
         preview = "preview.webp" if (folder / "preview.webp").is_file() else cover
         articles.append(entry(slug, date, platform, url, title, preview, not articles))
         item = xml.SubElement(channel, "item")
@@ -89,13 +115,11 @@ def render():
         xml.SubElement(item, "category").text = platform
     xml.indent(rss)
     feed = xml.tostring(rss, encoding="utf-8", xml_declaration=True).decode() + "\n"
-    index = (ROOT / "index.html").read_text(encoding="utf-8")
     start, end = "      <!-- entries:start -->", "      <!-- entries:end -->"
     if index.count(start) != 1 or index.count(end) != 1 or index.index(start) >= index.index(end):
         raise ValueError("Missing or invalid archive markers")
     index = "\n".join([index.split(start)[0] + start, *articles, end + index.split(end)[1]])
-    index = re.sub(r"© [0-9]{4} SkunkLabs", f"© {rows[0][1].year} SkunkLabs", index)
-    return {"index.html": index, "feed.xml": feed}
+    return {**pages, "index.html": index, "feed.xml": feed}
 
 
 def build(check=False):
