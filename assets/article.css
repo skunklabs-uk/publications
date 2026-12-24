@@ -1,0 +1,30 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-400.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-700.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+body {
+  margin: auto;
+  max-width: 760px;
+  padding: clamp(24px, 5vw, 72px) 6%;
+  font: 1.125rem/1.72 Inter, sans-serif;
+  color: #181916;
+  background: #f8f7f2;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { line-height: 1.14; letter-spacing: -.04em; margin: 2em 0 .55em }
+h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 3.2rem) }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem) }
+p { margin: 0 0 1.4em }
+a { color: #a53a08; text-underline-offset: .15em }
+img { width: auto; height: auto; max-width: 100%; display: block; margin: 2em auto }
+code { font-family: ui-monospace, monospace; font-size: .9em }
+pre { overflow: auto; padding: 1rem; background: #ecebe6 }
+table { display: block; overflow: auto; border-collapse: collapse; font-size: .9em }
+td, th { text-align: left; padding: .6em; border-bottom: 1px solid #c3c4bb; min-width: 7em }

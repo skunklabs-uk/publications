@@ -13,3 +13,18 @@ In `publications.json`, add the article slug, publication date (YYYY-MM-DD), pla
 Run `python3 tools/build.py` with Python 3.9 or later. It reads only listed articles, orders them newest first and rebuilds the article section in `index.html` and the RSS feed. Edit the surrounding page outside the entry markers. Run `python3 tools/build.py --check` to detect stale outputs. Preview with `python3 -m http.server 8000` and open [the layout review](tools/preview.html) through the server to check narrow screens. Commit the generated files with the article and metadata.
 
 The site uses local [Inter fonts](assets/fonts/OFL.txt) and requires no client-side JavaScript.
+
+## Export a new article from Markdown
+
+Run the following command from a clean checkout of this repository. It requires Python 3.9+ and Pandoc. ImageMagick 7 is optional for generating a lighter cover preview.
+
+```sh
+python3 tools/export.py ../approved/article.md --slug article-slug --date 2026-12-24
+python3 tools/build.py --check
+```
+
+Choose the real source, slug and publication date. Begin with a single H1, an optional italic subtitle and the cover image, each separated by a blank line. Keep image references to simple adjacent PNG, JPEG or WebP filenames. Review all links and images for public release. The command renders the selected file and copies its referenced images only. It refuses to overwrite an existing article.
+
+For an article already published elsewhere, pass `--platform Medium --url https://...` with its actual platform and URL. Otherwise use the Pages URL to import the published copy into Medium, review headings, images, code and tables, then update the publication metadata as above. The exporter removes whitespace between headings and the following block for import testing.
+
+The exporter changes local files only. Review and commit the new folder, index, feed and catalog together. The Pages workflow deploys changes to `main` automatically. Publishing on third-party platforms remains manual.
