@@ -6,6 +6,13 @@
     <description>Field notes on software, hardware and AI.</description>
     <atom:link href="https://skunklabs-uk.github.io/publications/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Senza rilievi</title>
+      <link>https://skunklabs-uk.github.io/publications/senza-rilievi/</link>
+      <guid>https://skunklabs-uk.github.io/publications/senza-rilievi/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>SkunkLabs</category>
+    </item>
+    <item>
       <title>How We Used AI to Control the Minisforum MS-A2 System Fan Without Disabling Secure Boot</title>
       <link>https://skunklabs-uk.github.io/publications/ms-a2-fan-control/</link>
       <guid>https://skunklabs-uk.github.io/publications/ms-a2-fan-control/</guid>
