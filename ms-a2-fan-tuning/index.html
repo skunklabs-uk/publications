@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>After 30 Years in Software, I Used AI to Tune the Fans on Three Mini PCs</title>
+  <link rel="canonical" href="https://skunklabs-uk.github.io/publications/ms-a2-fan-tuning/">
+  <link rel="icon" href="../assets/skunklabs.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/archive.css?v=12">
+  <link rel="stylesheet" href="../assets/article.css?v=2">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="After 30 Years in Software, I Used AI to Tune the Fans on Three Mini PCs">
+  <meta property="og:image" content="https://skunklabs-uk.github.io/publications/ms-a2-fan-tuning/cover.png">
+</head>
+<body>
+  <div class="sheet">
+    <div class="instruments" aria-hidden="true">
+      <img class="plan" src="../assets/blueprint.webp" alt="">
+      <img class="compass" src="../assets/compass.webp" alt="">
+      <img class="pencil" src="../assets/pencil.webp" alt="">
+      <img class="calculator" src="../assets/calculator.webp" alt="">
+      <img class="radio" src="../assets/icom.webp?v=2" alt="">
+      <img class="ruler" src="../assets/ruler.webp" alt="">
+    </div>
+  <header class="masthead wrap">
+    <a class="brand" href="../" aria-label="SkunkLabs Publications home">
+      <img src="../assets/skunklabs.svg" alt="" width="50" height="50">
+      SkunkLabs
+    </a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/skunklabs-uk/publications">GitHub<span class="out" aria-hidden="true"></span></a>
+      <a href="../feed.xml"><span class="rss" aria-hidden="true"></span>RSS<span class="wide">&nbsp;feed</span></a>
+    </nav>
+  </header>
+  <main class="wrap" tabindex="0">
+    <div class="index-label" id="top"><a href="../">Publications</a></div>
+    <div class="meta"><time datetime="2026-12-31">31 Dec 2026</time>
+            <span class="platform"><span class="symbol" aria-hidden="true"></span>SkunkLabs</span>
+          </div>
+    <article><h1 id="after-30-years-in-software-i-used-ai-to-tune-the-fans-on-three-mini-pcs">After 30 Years in Software, I Used AI to Tune the Fans on Three Mini PCs</h1><p><em>What a day of temperature readings taught me about cooling our Minisforum MS-A2 servers.</em></p>
+<p><img src="cover.png" alt="An open mini PC shifts from a pencil sketch to a detailed illustration of a cooling fan and copper heat pipe." /></p>
+<p>I’ve been a software developer for 30 years. Until this project, I’d never worked on the hardware side of things.</p>
+<p>I’m still a little surprised that I can now tell you why a fan in one of our servers sped up at seven minutes past eight on a Wednesday morning.</p>
+<p>AI made it much easier to get started. I could ask how the machine measured fan speed, work through the code with a coding assistant and try a small experiment while the explanation was still fresh in my mind. If the result looked odd, I had something very specific to ask next.</p>
+<p>At 08:07, the odd thing was that the processor was cooling down and one of the fans was speeding up.</p>
+<h2 id="two-fans-in-a-very-small-box">Two fans in a very small box</h2><p>We run three Minisforum MS-A2 computers in our home lab. Between them they run applications and store data. Each has a fan for the processor and a second fan that moves air through the case, where two storage drives also produce heat.</p>
+<p>In <a href="https://skunklabs-uk.github.io/publications/ms-a2-fan-control/">the first part of this project</a>, we used AI to help us understand how an <a href="https://github.com/proxforge/ms-a2-fancontrol">open-source fan controller</a> communicated with the hardware. We wrote our own software so we could keep Secure Boot, one of the machine’s built-in protections, enabled.</p>
+<p>That experiment ended with one server back on its factory settings. By December 30, our software was adjusting both fans on all three machines.</p>
+<p>I wanted to know what those adjustments looked like over the course of a working day. How often did the fans have to speed up? Did they slow down again? And what was going on inside the box while they did it?</p>
+<p>Here’s what we saw that Wednesday. All times are in UTC.</p>
+<h2 id="0807--the-fans-go-their-separate-ways">08:07 · The fans go their separate ways</h2><p>Start with the green line in this chart from the first server. It’s the temperature reading the processor reports for cooling decisions. The other two lines belong to the drives.</p>
+<p><img src="06-automatic-thermal-response.png" alt="Grafana · December 30, 07:55–08:20. On the first server, the processor reading falls while one drive warms past 40°C." /></p>
+<p><em>Grafana · December 30, 07:55–08:20. On the first server, the processor reading falls while one drive warms past 40°C.</em></p>
+<p>Around 08:05 the green line reaches a little hill and starts coming down. Follow the yellow line underneath it. One of the drives is still getting warmer.</p>
+<p>Now look at the same minutes on the fan chart. Green is the processor fan, and yellow is the case fan.</p>
+<p><img src="06-automatic-thermal-response-fans.png" alt="Grafana · The same 25 minutes. Around 08:07 the green line steps down as the yellow line steps up. RPM means revolutions per minute." /></p>
+<p><em>Grafana · The same 25 minutes. Around 08:07 the green line steps down as the yellow line steps up. RPM means revolutions per minute.</em></p>
+<p>There’s the answer to my question. We’d given the two fans different instructions. The processor fan follows the processor. The case fan listens to whichever drive is hotter. At about 08:07, the two parts of the machine wanted different things.</p>
+<p>I could have read that rule in the code in a few seconds. I don’t think I really appreciated why we needed it until I saw those two lines move in opposite directions.</p>
+<h2 id="0846-to-lunch--the-little-bumps-in-the-yellow-line">08:46 to lunch · The little bumps in the yellow line</h2><p>Take a step back and look at the next four hours on the same machine. The group of green spikes just after 11:00 is hard to miss. I’m more interested in the little yellow bumps that keep turning up throughout the morning.</p>
+<p><img src="04-after-cooling.png" alt="Grafana · First server, 08:46–12:46. The yellow line shows one drive warming and cooling repeatedly. The chart alone can’t identify the jobs behind those rises." /></p>
+<p><em>Grafana · First server, 08:46–12:46. The yellow line shows one drive warming and cooling repeatedly. The chart alone can’t identify the jobs behind those rises.</em></p>
+<p>Some barely disturb the line. Others carry it above 40°C. That matters because 40°C is the first step on our case fan’s cooling curve.</p>
+<p>A fan curve is the set of rules that tells the fan how fast to turn at different temperatures. Ours looks like a staircase. When the hotter drive reaches 40°C, the controller asks for more air. At 50°C it asks for more again.</p>
+<p>Coming back down is a little trickier.</p>
+<p>Imagine a drive reading 49.8°C, then 50.1°C, then 49.9°C. If we used the same threshold in both directions, the fan could keep changing speed over a fraction of a degree. Anyone sitting next to that computer would have a perfectly reasonable complaint.</p>
+<p>Once the drive has reached the 50°C step, we wait until the hotter of the two drives drops below 47°C before leaving it. We also hold a minimum fan setting for another two minutes before allowing the speed to drop further, provided the drives stay cool enough.</p>
+<p>That’s why a drive at 49°C can get different amounts of air depending on whether it’s warming up or cooling down. The controller remembers where it’s been.</p>
+<p>Those smaller rises in the morning chart made me wonder about the first step. What would we gain by moving that first step down a little?</p>
+<h2 id="1700--look-across-all-three-machines">17:00 · Look across all three machines</h2><p>The dashboard below covers twelve hours, from 08:46 to 20:46. Each column belongs to one server. In the middle of the dashboard, the upper row shows temperatures and the row immediately below shows fan speeds.</p>
+<p><img src="07-three-servers-overview.png" alt="Grafana · Three servers, December 30, 08:46–20:46. Read each column from top to bottom. The scales vary. The numbers across the top are snapshot readings, not twelve-hour averages." /></p>
+<p><em>Grafana · Three servers, December 30, 08:46–20:46. Read each column from top to bottom. The scales vary. The numbers across the top are snapshot readings, not twelve-hour averages.</em></p>
+<p>Look down the first column around 17:00. There’s a burst of activity in both temperature and fan speed. The middle column shows a sharp rise around the same time. Over on the right, the third machine has been doing something different for hours.</p>
+<p>Follow its yellow fan line from left to right. It spends much of the day up around 3,500 revolutions per minute. On the first machine, the equivalent line spends long stretches closer to 3,000. You can also see the warmer drive on the third machine spending much of the day near the first step of our cooling curve.</p>
+<p>That’s where I’d start investigating. How much time did that drive spend just above the threshold? Was it doing more work? Was the air reaching that machine warmer?</p>
+<p>The dashboard gives me a place and a time to look. I’d need the storage activity and the conditions around the machines to answer those questions. We also came up empty when we tried to retrieve two comparable windows from before the change on the first server. I can show you how the fans behaved that day. I can’t give you a reliable figure for how many degrees we saved over the day.</p>
+<h2 id="what-id-ask-the-ai-next">What I’d ask the AI next</h2><p>Thirty years of writing software left me with one habit that turned out to be useful here. When two versions of a program behave differently, find the first input where they disagree.</p>
+<p>We built the controller so we can try an earlier request for cooling without rebuilding the part that talks directly to the hardware. The underlying limits on how the fans can be driven stay in place.</p>
+<p>Here’s the experiment I’d like to run next, once we have the original readings for a complete day. I’d give the coding assistant the current rules and the time-stamped readings from both drives, then ask it to do this.</p>
+<blockquote>
+<p>Replay the day twice. First use the existing 40°C step. Then ask for the same amount of air starting at 38°C. Keep the rest of the controller unchanged. Show me the first time the two versions disagree and how many extra minutes the second version requests more cooling. Flag any gaps in the readings.</p>
+</blockquote>
+<p>I’d start by checking that first disagreement by hand. Was the drive on its way up? Had it just cooled down? Was the fan already running faster for another reason?</p>
+<p>We haven’t tried the 38°C setting on the servers. Replaying a day can tell us when we’d have asked the fan to work harder. The moment we actually move more air through the case, we change the temperatures that drove the replay. To find out whether the extra cooling is worth it, we have to go back to the machine.</p>
+<p>A few days into this project, I was pleased that we could make a fan spin faster. By Wednesday evening, I wanted to know why the one on the right had spent so much of the day doing exactly that.</p>
+</article>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 SkunkLabs</span>
+    <a href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+  </footer>
+  </div>
+</body>
+</html>
