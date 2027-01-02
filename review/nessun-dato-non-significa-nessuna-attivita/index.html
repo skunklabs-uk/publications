@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nessun dato non significa nessuna attività — SkunkLabs</title>
+  <link rel="canonical" href="https://skunklabs-uk.github.io/publications/review/nessun-dato-non-significa-nessuna-attivita/">
+  <link rel="icon" href="../../assets/skunklabs.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/archive.css?v=12">
+  <link rel="stylesheet" href="../../assets/article.css?v=2">
+  <link rel="stylesheet" href="../../assets/review.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="instruments" aria-hidden="true">
+      <img class="plan" src="../../assets/blueprint.webp" alt="">
+      <img class="compass" src="../../assets/compass.webp" alt="">
+      <img class="pencil" src="../../assets/pencil.webp" alt="">
+      <img class="calculator" src="../../assets/calculator.webp" alt="">
+      <img class="radio" src="../../assets/icom.webp?v=2" alt="">
+      <img class="ruler" src="../../assets/ruler.webp" alt="">
+    </div>
+  <header class="masthead wrap">
+    <a class="brand" href="../../" aria-label="SkunkLabs Publications home">
+      <img src="../../assets/skunklabs.svg" alt="" width="50" height="50">
+      SkunkLabs
+    </a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/skunklabs-uk/publications">GitHub<span class="out" aria-hidden="true"></span></a>
+      <a href="../../feed.xml"><span class="rss" aria-hidden="true"></span>RSS<span class="wide">&nbsp;feed</span></a>
+    </nav>
+  </header>
+  <main class="wrap" tabindex="0">
+    <div class="index-label" id="top"><a href="../">Bozze in revisione</a></div>
+    <p class="review-status"><strong>Bozza pubblica — non approvata</strong><br>Canale: LinkedIn</p>
+    <article>
+<h1>Nessun dato non significa nessuna attività</h1>
+<p><img src="telemetria.png" alt="Un quadrante analogico disegnato a matita con un settore vuoto e accenti azzurri."></p>
+<p>Una dashboard può dirti che manca un dettaglio. Il problema comincia quando leggiamo quel vuoto come uno zero.</p>
+<p>GitHub ha aggiunto ai report delle metriche Copilot un campo, <code>client_telemetry_present</code>, che distingue un caso preciso: l’attività dell’utente è stata osservata, ma per quel giorno non sono arrivati eventi di utilizzo dal suo editor.</p>
+<p>L’utente può quindi risultare attivo mentre mancano dettagli, per esempio la suddivisione per funzionalità o modello. Fra le possibili cause indicate da GitHub ci sono editor o estensioni non aggiornati, telemetria disabilitata e blocchi di proxy o firewall. Un client aggiornato non esclude, da solo, un problema di telemetria.</p>
+<p>Per chi guida una piattaforma o valuta l’adozione, la conseguenza è pratica: <strong>prima di spiegare un numero, verificare come è stato raccolto</strong>.</p>
+<p>Tre distinzioni aiutano:</p>
+<ol>
+<li><strong>Zero:</strong> la misura è disponibile e il valore osservato è zero.</li>
+<li><strong>Assente:</strong> il dato necessario non è arrivato o non è disponibile.</li>
+<li><strong>Non applicabile:</strong> quella misura non descrive il caso che stiamo valutando.</li>
+</ol>
+<p>Sono stati diversi e richiedono decisioni diverse. Se una parte della telemetria manca, il confronto fra team può essere distorto; prima di trarre conclusioni servono copertura, cause e limiti della raccolta. Inoltre GitHub avverte di non sommare i conteggi giornalieri per ottenere utenti unici e di non trattare valori nulli o omessi come zero.</p>
+<p>Questo non significa raccogliere tutto su tutti. Le metriche d’uso vanno lette nel rispetto delle policy applicabili e del contesto, evitando di trasformare una lacuna tecnica in un giudizio sulle persone.</p>
+<p>Una dashboard utile non mostra soltanto quello che sa. Rende visibile anche quello che non sa.</p>
+<p><strong>Fonte</strong>: GitHub, <a href="https://github.blog/changelog/2026-11-05-usage-metrics-api-flags-telemetry-and-version-gaps/">Usage metrics API flags telemetry and version gaps</a>, 5 novembre 2026.</p>
+</article>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 SkunkLabs</span>
+    <a href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+  </footer>
+  </div>
+</body>
+</html>

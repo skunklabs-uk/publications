@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>La pipeline è verde. Il report è stato capito? — SkunkLabs</title>
+  <link rel="canonical" href="https://skunklabs-uk.github.io/publications/review/la-pipeline-e-verde-il-report-e-stato-capito/">
+  <link rel="icon" href="../../assets/skunklabs.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/archive.css?v=12">
+  <link rel="stylesheet" href="../../assets/article.css?v=2">
+  <link rel="stylesheet" href="../../assets/review.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="instruments" aria-hidden="true">
+      <img class="plan" src="../../assets/blueprint.webp" alt="">
+      <img class="compass" src="../../assets/compass.webp" alt="">
+      <img class="pencil" src="../../assets/pencil.webp" alt="">
+      <img class="calculator" src="../../assets/calculator.webp" alt="">
+      <img class="radio" src="../../assets/icom.webp?v=2" alt="">
+      <img class="ruler" src="../../assets/ruler.webp" alt="">
+    </div>
+  <header class="masthead wrap">
+    <a class="brand" href="../../" aria-label="SkunkLabs Publications home">
+      <img src="../../assets/skunklabs.svg" alt="" width="50" height="50">
+      SkunkLabs
+    </a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/skunklabs-uk/publications">GitHub<span class="out" aria-hidden="true"></span></a>
+      <a href="../../feed.xml"><span class="rss" aria-hidden="true"></span>RSS<span class="wide">&nbsp;feed</span></a>
+    </nav>
+  </header>
+  <main class="wrap" tabindex="0">
+    <div class="index-label" id="top"><a href="../">Bozze in revisione</a></div>
+    <p class="review-status"><strong>Bozza pubblica — non approvata</strong><br>Canale: LinkedIn</p>
+    <article>
+<h1>La pipeline è verde. Il report è stato capito?</h1>
+<p><img src="coverage.png" alt="Un foglio a griglia blu emerge da un dispositivo con una spia arancione."></p>
+<p>Un job produce un report di test, lo carica e termina con successo. Nella pull request, però, la coverage non compare.</p>
+<p>Il problema non è necessariamente nei test. Può trovarsi nel contratto fra chi produce il file e chi lo interpreta.</p>
+<p>GitHub ha corretto un caso concreto in Code Quality: l’azione <code>upload-code-coverage</code> ora segnala il formato non supportato e fallisce se il report non è Cobertura XML. Prima, secondo l’annuncio, il caricamento poteva sembrare riuscito senza che la coverage comparisse nella pull request.</p>
+<p>È una distinzione operativa importante. Un file può esistere, essere trasferito correttamente e non produrre il dato che il team si aspettava.</p>
+<p>Quando progetto una pipeline, preferisco rendere visibili almeno tre esiti distinti:</p>
+<ul>
+<li><strong>produzione:</strong> il test ha generato il report atteso;</li>
+<li><strong>interpretazione:</strong> il consumer ne ha riconosciuto formato e dati;</li>
+<li><strong>uso:</strong> l’informazione è arrivata dove serve per la decisione.</li>
+</ul>
+<p>Non basta controllare che ogni passaggio abbia restituito un codice di successo: bisogna anche sapere che cosa quel successo garantisce. In questo caso GitHub indica inoltre che alcune righe senza numero di linea o conteggio utilizzabile vengono saltate: un report accettato non implica necessariamente che ogni riga sia stata acquisita.</p>
+<p>E c’è un ultimo limite: vedere una percentuale di coverage non dimostra che i test proteggano i comportamenti importanti. Una misura presente è un punto di partenza, non un giudizio sulla qualità.</p>
+<p>La modifica citata riguarda repository con GitHub Code Quality abilitato sui piani indicati da GitHub; non è disponibile su GitHub Enterprise Server. Il principio è più generale: in una catena di strumenti, il passaggio decisivo non è sempre quello che mostra il semaforo verde.</p>
+<p><strong>Fonte</strong>: GitHub, <a href="https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats/">Code coverage uploads now flag invalid report formats</a>, 23 novembre 2026.</p>
+</article>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 SkunkLabs</span>
+    <a href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+  </footer>
+  </div>
+</body>
+</html>
