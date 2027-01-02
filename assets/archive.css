@@ -204,6 +204,25 @@ h2 { font-size: clamp(19px, 2.45cqw, 28px); line-height: 1.2; letter-spacing: -.
 .read .arrow::before, .read .arrow::after { border-width: 2px }
 .read .arrow::after { height: .6em; width: .6em }
 .read:hover .arrow { transform: translateX(6px) }
+.review-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(12px, 1.55cqw, 20px);
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(14px, 1.9cqw, 18px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+.review-action:hover { text-decoration: underline; text-underline-offset: .2em }
+.review-action .arrow { color: var(--accent) }
 footer { padding: 2.25cqw 0 3cqw; color: var(--muted); font-size: 14px; letter-spacing: -.02em }
 footer a { gap: .65em; min-height: 42px }
 footer .arrow { transform: rotate(-90deg) }
