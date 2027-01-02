@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Un evento non è una decisione — SkunkLabs</title>
+  <link rel="canonical" href="https://skunklabs-uk.github.io/publications/review/un-evento-non-e-una-decisione/">
+  <link rel="icon" href="../../assets/skunklabs.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/archive.css?v=12">
+  <link rel="stylesheet" href="../../assets/article.css?v=2">
+  <link rel="stylesheet" href="../../assets/review.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="instruments" aria-hidden="true">
+      <img class="plan" src="../../assets/blueprint.webp" alt="">
+      <img class="compass" src="../../assets/compass.webp" alt="">
+      <img class="pencil" src="../../assets/pencil.webp" alt="">
+      <img class="calculator" src="../../assets/calculator.webp" alt="">
+      <img class="radio" src="../../assets/icom.webp?v=2" alt="">
+      <img class="ruler" src="../../assets/ruler.webp" alt="">
+    </div>
+  <header class="masthead wrap">
+    <a class="brand" href="../../" aria-label="SkunkLabs Publications home">
+      <img src="../../assets/skunklabs.svg" alt="" width="50" height="50">
+      SkunkLabs
+    </a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/skunklabs-uk/publications">GitHub<span class="out" aria-hidden="true"></span></a>
+      <a href="../../feed.xml"><span class="rss" aria-hidden="true"></span>RSS<span class="wide">&nbsp;feed</span></a>
+    </nav>
+  </header>
+  <main class="wrap" tabindex="0">
+    <div class="index-label" id="top"><a href="../">Bozze in revisione</a></div>
+    <p class="review-status"><strong>Bozza pubblica — non approvata</strong><br>Canale: LinkedIn</p>
+    <article>
+<h1>Un evento non è una decisione</h1>
+<p><img src="eventi.png" alt="Un campanello di ottone passa gradualmente dal disegno tecnico a matita al realismo."></p>
+<p>Un’automazione apre una pull request e aspetta la review. Ogni trenta secondi chiede se è cambiato qualcosa. Quasi sempre, la risposta è no.</p>
+<p>Interrogare periodicamente un’API è semplice da costruire. Se però moltiplichiamo quel ciclo per repository, pull request e agenti, moltiplichiamo anche richieste vuote e consumo del rate limit. Allungare l’intervallo riduce il rumore, ma aumenta il tempo che passa fra un commento e la sua lettura.</p>
+<p>GitHub ha presentato Event Streams come alternativa: una connessione aperta può ricevere eventi di una pull request, per esempio una review, un nuovo commit o un cambiamento nei check. Nella documentazione del lancio, la funzionalità è in preview e richiede l’ammissione tramite lista d’attesa. Non serve esporre un endpoint webhook pubblico.</p>
+<p>Il punto progettuale, però, non è semplicemente sostituire un timer con una notifica.</p>
+<p>Un evento è un buon motivo per <strong>tornare a leggere lo stato corrente</strong>. Non basta, da solo, a stabilire che una modifica sia pronta: tra l’evento e l’azione potrebbe arrivare un altro commit, oppure una review potrebbe riferirsi a una versione precedente.</p>
+<p>In una pipeline che coordina persone e automazioni distinguerei quindi tre passaggi:</p>
+<ol>
+<li>ricevere il segnale pertinente;</li>
+<li>rileggere pull request, commit e controlli aggiornati;</li>
+<li>decidere l’azione ammessa in base alle regole del processo.</li>
+</ol>
+<p>Resta da progettare cosa succede se la connessione si interrompe o il consumer riparte: non darei per scontate garanzie di recapito che il caso d’uso non ha verificato. In alcuni contesti un controllo periodico, meno frequente e proporzionato, può restare utile come riconciliazione.</p>
+<p>La domanda non è «eventi o polling?». È: quanto spesso dobbiamo chiedere, e quale prova ci serve prima di agire?</p>
+<p><strong>Fonte</strong>: GitHub, <a href="https://github.blog/changelog/2026-11-17-github-event-streams-is-now-in-preview/">GitHub Event Streams is now in preview</a>, 17 novembre 2026.</p>
+</article>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 SkunkLabs</span>
+    <a href="#top">Back to top <span class="arrow" aria-hidden="true"></span></a>
+  </footer>
+  </div>
+</body>
+</html>
