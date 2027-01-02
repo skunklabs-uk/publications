@@ -20,7 +20,7 @@ The site uses local [Inter fonts](assets/fonts/OFL.txt) and requires no client-s
 
 [Bozze in revisione](https://skunklabs-uk.github.io/publications/review/) is the single public-review area for new Medium and LinkedIn proposals. It is separate from the definitive archive, `publications.json` and RSS. An empty area is intentional: do not populate it with examples or historical proposals.
 
-The area shows only selected editorial text and images authorized for public review, labeled by channel (`Medium` or `LinkedIn`) and available at a stable public URL. A review draft is not an approved publication. Working notes, research, review comments, logs, analytics and historical copies are excluded.
+The area shows only selected editorial text and images authorized for public review, labeled by channel (`Medium` or `LinkedIn`) and available at a stable public URL. The list shows each draft's first editorial image as its cover thumbnail, preserving its proportions and original alt text. A review draft is not an approved publication. Working notes, research, review comments, logs, analytics and historical copies are excluded.
 
 For an admitted package:
 

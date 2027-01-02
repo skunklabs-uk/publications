@@ -3,6 +3,12 @@
 .review-status strong { color: #8b3009 }
 .review-empty { margin-block: 2rem; color: var(--muted) }
 .review-list { padding: 0; list-style: none }
-.review-list li { border-top: 1px solid var(--line); padding-block: 1.5rem }
+.review-list li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; border-top: 1px solid var(--line); padding-block: 1.5rem }
+.review-cover { display: block }
+.review-cover img { display: block; width: 100%; height: auto; border: 1px solid var(--line) }
 .review-list h2 { margin: 0 0 .75rem }
 .review-list a { text-decoration: underline; text-underline-offset: .15em }
+@media (max-width: 740px) {
+  .review-list li { grid-template-columns: minmax(0, 1fr); gap: 1rem }
+  .review-cover { max-width: 20rem }
+}
