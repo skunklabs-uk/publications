@@ -22,6 +22,7 @@ class EditorialHTML(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.stack = []
         self.images = set()
+        self.cover_alt = ""
         self.headings = 0
 
     def handle_starttag(self, tag, attrs):
@@ -41,6 +42,8 @@ class EditorialHTML(HTMLParser):
             name = values.get("src", "")
             if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*\.(?:png|jpe?g|webp)", name, re.I):
                 raise ValueError("Review images must be adjacent PNG, JPEG or WebP filenames")
+            if not self.images:
+                self.cover_alt = values.get("alt", "")
             self.images.add(name)
         if tag == "h1":
             self.headings += 1
@@ -155,7 +158,7 @@ def frame(index, title, relative, path, body):
   <link rel="icon" href="{relative}assets/skunklabs.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{relative}assets/archive.css?v=12">
   <link rel="stylesheet" href="{relative}assets/article.css?v=2">
-  <link rel="stylesheet" href="{relative}assets/review.css">
+  <link rel="stylesheet" href="{relative}assets/review.css?v=2">
 </head>
 <body>
   {masthead}
@@ -215,11 +218,14 @@ def render():
             image = folder / name
             regular(image)
             check_image(image)
-        title, _ = article_details(folder, article)
+        title, cover = article_details(folder, article)
         banner = f'<p class="review-status"><strong>{STATUS}</strong><br>Canale: {channel}</p>'
         body = f'<div class="index-label" id="top"><a href="../">Bozze in revisione</a></div>\n    {banner}\n    {article}'
         pages[f"review/{identity}/index.html"] = frame(index, title, "../../", f"review/{identity}/", body)
-        entries.append(f'<li><h2><a href="{identity}/">{escape(title)}</a></h2><p>{STATUS} · Canale: {channel}</p></li>')
+        entries.append(f'''<li>
+      <a class="review-cover" href="{identity}/" tabindex="-1"><img src="{identity}/{escape(cover)}" alt="{escape(parser.cover_alt)}" loading="lazy"></a>
+      <div><h2><a href="{identity}/">{escape(title)}</a></h2><p>{STATUS} · Canale: {channel}</p></div>
+    </li>''')
     listing = '<ul class="review-list">' + "\n".join(entries) + '</ul>' if entries else '<p class="review-empty">Nessuna bozza in revisione.</p>'
     body = f'''<div class="index-label" id="top"><a href="../">Publications</a></div>
     <h1 class="review-heading">Bozze in revisione</h1>
